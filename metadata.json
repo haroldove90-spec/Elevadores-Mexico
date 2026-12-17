@@ -1,0 +1,6 @@
+{
+  "name": "Elevadores México",
+  "description": "Plataforma integral ERP para fabricación, instalación, mantenimiento y facturación de elevadores en México.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
