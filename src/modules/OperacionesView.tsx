@@ -14,6 +14,7 @@ import { formatShortDate } from '../utils/formatters';
 
 export const OperacionesView: React.FC = () => {
   const {
+    activeRole,
     clients,
     elevators,
     inventory,
@@ -32,7 +33,9 @@ export const OperacionesView: React.FC = () => {
     triggerPreventiveTicket,
   } = useErpStore();
 
-  const [tab, setTab] = useState<'ot' | 'tickets' | 'calendario'>('ot');
+  const [tab, setTab] = useState<'ot' | 'tickets' | 'calendario'>(
+    activeRole === 'ventas' ? 'tickets' : 'ot'
+  );
   const [selectedWo, setSelectedWo] = useState<WorkOrder | null>(null);
   const [woSignedName, setWoSignedName] = useState('');
   const [woSignatureData, setWoSignatureData] = useState('');

@@ -28,37 +28,38 @@ export const DEFAULT_ROLES: RoleDefinition[] = [
       'proveedores',
       'facturacion',
       'operaciones',
+      'manual',
     ],
   },
   {
     id: 'ventas',
     name: 'Ventas / Atención a Clientes',
     defaultModule: 'clientes',
-    allowedModules: ['resumen', 'clientes', 'presupuestos', 'operaciones'],
+    allowedModules: ['resumen', 'clientes', 'presupuestos', 'operaciones', 'manual'],
   },
   {
     id: 'almacen',
     name: 'Almacén / Compras',
     defaultModule: 'stock',
-    allowedModules: ['resumen', 'stock', 'proveedores', 'operaciones'],
+    allowedModules: ['resumen', 'stock', 'proveedores', 'operaciones', 'manual'],
   },
   {
     id: 'operaciones',
     name: 'Operaciones / Técnicos',
     defaultModule: 'operaciones',
-    allowedModules: ['resumen', 'operaciones', 'stock'],
+    allowedModules: ['resumen', 'operaciones', 'stock', 'manual'],
   },
   {
     id: 'facturacion',
     name: 'Facturación / Administración',
     defaultModule: 'facturacion',
-    allowedModules: ['resumen', 'facturacion', 'proveedores', 'presupuestos', 'clientes'],
+    allowedModules: ['resumen', 'facturacion', 'proveedores', 'presupuestos', 'clientes', 'manual'],
   },
   {
     id: 'cliente',
     name: 'Cliente',
     defaultModule: 'portal_cliente',
-    allowedModules: ['portal_cliente'],
+    allowedModules: ['portal_cliente', 'manual'],
   },
 ];
 

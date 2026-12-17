@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  BookOpen,
   Building2,
   Calculator,
   ChevronLeft,
@@ -28,6 +29,7 @@ import { ProveedoresView } from '../modules/ProveedoresView';
 import { FacturacionView } from '../modules/FacturacionView';
 import { OperacionesView } from '../modules/OperacionesView';
 import { PortalClienteView } from '../modules/PortalClienteView';
+import { ManualView } from '../modules/ManualView';
 
 const NAV_ITEMS: {
   id: ModuleId;
@@ -43,6 +45,7 @@ const NAV_ITEMS: {
   { id: 'facturacion', label: 'Facturación y Cobranza', shortLabel: 'Facturas', icon: Receipt },
   { id: 'operaciones', label: 'Operaciones y Postventa', shortLabel: 'Obra', icon: Wrench },
   { id: 'portal_cliente', label: 'Portal de Cliente', shortLabel: 'Mi Portal', icon: UserCircle },
+  { id: 'manual', label: 'Manual del Usuario', shortLabel: 'Manual', icon: BookOpen },
 ];
 
 export const DashboardShell: React.FC = () => {
@@ -79,6 +82,8 @@ export const DashboardShell: React.FC = () => {
         return <OperacionesView />;
       case 'portal_cliente':
         return <PortalClienteView />;
+      case 'manual':
+        return <ManualView />;
       default:
         return <ResumenView onOpenPurgeModal={() => setShowPurgeModal(true)} />;
     }

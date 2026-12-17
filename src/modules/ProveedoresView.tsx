@@ -19,7 +19,9 @@ export const ProveedoresView: React.FC = () => {
     payAccountPayable,
   } = useErpStore();
 
-  const [section, setSection] = useState<'ordenes' | 'directorio' | 'comparativa' | 'cxp'>('ordenes');
+  const [section, setSection] = useState<'ordenes' | 'directorio' | 'comparativa' | 'cxp'>(
+    activeRole === 'facturacion' ? 'cxp' : 'ordenes'
+  );
   const [showNewSupplier, setShowNewSupplier] = useState(false);
   const [showNewPo, setShowNewPo] = useState(false);
   const [receivingPo, setReceivingPo] = useState<PurchaseOrder | null>(null);

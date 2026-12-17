@@ -84,8 +84,16 @@ function getInitialPersistedState(): PersistedState {
   if (raw) {
     try {
       const parsed = JSON.parse(raw) as Partial<PersistedState>;
+      const hydratedRoles = parsed.roles?.length
+        ? parsed.roles.map((r) => ({
+            ...r,
+            allowedModules: r.allowedModules.includes('manual')
+              ? r.allowedModules
+              : [...r.allowedModules, 'manual' as ModuleId],
+          }))
+        : DEFAULT_ROLES;
       return {
-        roles: parsed.roles?.length ? parsed.roles : DEFAULT_ROLES,
+        roles: hydratedRoles,
         users: parsed.users ?? (sampleCleared ? [] : SAMPLE_USERS),
         clients: parsed.clients ?? (sampleCleared ? [] : SAMPLE_CLIENTS),
         elevators: parsed.elevators ?? (sampleCleared ? [] : SAMPLE_ELEVATORS),

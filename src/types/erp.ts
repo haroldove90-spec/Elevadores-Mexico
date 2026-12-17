@@ -14,7 +14,8 @@ export type ModuleId =
   | 'proveedores'
   | 'facturacion'
   | 'operaciones'
-  | 'portal_cliente';
+  | 'portal_cliente'
+  | 'manual';
 
 export interface RoleDefinition {
   id: RoleId;

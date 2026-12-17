@@ -25,6 +25,7 @@ const MODULE_LABELS: Record<ModuleId, string> = {
   facturacion: 'Facturación',
   operaciones: 'Operaciones y Postventa',
   portal_cliente: 'Portal Cliente',
+  manual: 'Manual',
 };
 
 export const ResumenView: React.FC<ResumenViewProps> = ({ onOpenPurgeModal }) => {
